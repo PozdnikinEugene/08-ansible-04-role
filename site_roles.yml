@@ -17,6 +17,15 @@
   roles:
     - clickhouse
 
+- name: Create DB and Tables
+  hosts: clickhouse
+  become: true
+  tasks:
+    - name: Configure ClickHouse database and tables
+      ansible.builtin.import_tasks: tasks/create_clickhouse_db.yml
+      tags:
+        - clickhouse
+
 - name: Install and configure Vector
   hosts: vector
   become: true
