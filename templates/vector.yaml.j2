@@ -1,0 +1,29 @@
+
+
+# {{ ansible_managed }}
+data_dir: "{{ vector_data_dir }}"
+
+sources:
+  demo_logs:
+    type: demo_logs
+    format: syslog
+    interval: 1.0
+
+#sinks:
+#  console_out:
+#    type: console
+#    inputs:
+#      - demo_logs
+#    encoding:
+#      codec: json
+
+sinks:
+  clickhouse_out:
+    type: clickhouse
+    inputs:
+      - demo_logs
+    endpoint: "http://127.0.0.1:8123"
+    database: "logs"
+    table: "vector_logs"
+    skip_unknown_fields: true
+
