@@ -6,11 +6,11 @@ roles:
     name: clickhouse
 
   - name: vector
-    src: git@github.com:<username>/vector-role.git
+    src: https://github.com/PozdnikinEugene/vector-role.git
     scm: git
     version: main
 
   - name: lighthouse
-    src: git@github.com:<username>/lighthouse-role.git
+    src: https://github.com/PozdnikinEugene/lighthouse-role.git
     scm: git
     version: main
